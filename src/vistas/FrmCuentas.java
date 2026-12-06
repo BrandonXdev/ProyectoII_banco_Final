@@ -34,8 +34,8 @@ public class FrmCuentas extends javax.swing.JFrame {
         txtCliente = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         cbxClientes = new javax.swing.JComboBox<>();
-        btnRegistrarCuenta = new javax.swing.JButton();
-        btnEliminarCuenta = new javax.swing.JButton();
+        btnCrearCuenta = new javax.swing.JButton();
+        btnCerrarCuenta = new javax.swing.JButton();
         jSeparator1 = new javax.swing.JSeparator();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblCuentas = new javax.swing.JTable();
@@ -57,17 +57,17 @@ public class FrmCuentas extends javax.swing.JFrame {
 
         cbxClientes.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
 
-        btnRegistrarCuenta.setBackground(new java.awt.Color(0, 51, 0));
-        btnRegistrarCuenta.setForeground(new java.awt.Color(255, 255, 255));
-        btnRegistrarCuenta.setText("Crear Cuenta");
-        btnRegistrarCuenta.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnRegistrarCuenta.addActionListener(this::btnRegistrarCuentaActionPerformed);
+        btnCrearCuenta.setBackground(new java.awt.Color(0, 51, 0));
+        btnCrearCuenta.setForeground(new java.awt.Color(255, 255, 255));
+        btnCrearCuenta.setText("Crear Cuenta");
+        btnCrearCuenta.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCrearCuenta.addActionListener(this::btnCrearCuentaActionPerformed);
 
-        btnEliminarCuenta.setBackground(new java.awt.Color(153, 0, 0));
-        btnEliminarCuenta.setForeground(new java.awt.Color(255, 255, 255));
-        btnEliminarCuenta.setText("Cerrar Cuenta");
-        btnEliminarCuenta.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnEliminarCuenta.addActionListener(this::btnEliminarCuentaActionPerformed);
+        btnCerrarCuenta.setBackground(new java.awt.Color(153, 0, 0));
+        btnCerrarCuenta.setForeground(new java.awt.Color(255, 255, 255));
+        btnCerrarCuenta.setText("Cerrar Cuenta");
+        btnCerrarCuenta.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnCerrarCuenta.addActionListener(this::btnCerrarCuentaActionPerformed);
 
         jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
@@ -79,7 +79,7 @@ public class FrmCuentas extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Cuenta", "Propietario", "Saldo", "Saldo"
+                "Cuenta", "Propietario", "Saldo", "Estado"
             }
         ));
         jScrollPane1.setViewportView(tblCuentas);
@@ -99,11 +99,11 @@ public class FrmCuentas extends javax.swing.JFrame {
                             .addComponent(txtCliente)
                             .addComponent(cbxClientes, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnRegistrarCuenta)
+                                .addComponent(btnCrearCuenta)
                                 .addGap(18, 18, 18)
                                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 8, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnEliminarCuenta)))
+                                .addComponent(btnCerrarCuenta)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(jScrollPane1))
                 .addContainerGap())
@@ -122,9 +122,9 @@ public class FrmCuentas extends javax.swing.JFrame {
                 .addComponent(cbxClientes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnEliminarCuenta)
+                    .addComponent(btnCerrarCuenta)
                     .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRegistrarCuenta))
+                    .addComponent(btnCrearCuenta))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 32, Short.MAX_VALUE))
@@ -144,13 +144,13 @@ public class FrmCuentas extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnRegistrarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarCuentaActionPerformed
+    private void btnCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearCuentaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnRegistrarCuentaActionPerformed
+    }//GEN-LAST:event_btnCrearCuentaActionPerformed
 
-    private void btnEliminarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarCuentaActionPerformed
+    private void btnCerrarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarCuentaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnEliminarCuentaActionPerformed
+    }//GEN-LAST:event_btnCerrarCuentaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -178,8 +178,8 @@ public class FrmCuentas extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEliminarCuenta;
-    private javax.swing.JButton btnRegistrarCuenta;
+    private javax.swing.JButton btnCerrarCuenta;
+    private javax.swing.JButton btnCrearCuenta;
     private javax.swing.JComboBox<String> cbxClientes;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;

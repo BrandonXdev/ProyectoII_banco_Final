@@ -28,6 +28,7 @@ public class FrmOperaciones extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnsTipos = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -40,8 +41,13 @@ public class FrmOperaciones extends javax.swing.JFrame {
         cbxCuentaDestino = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
         txtMonto = new javax.swing.JTextField();
-        btnRegistrarCuenta = new javax.swing.JButton();
-        btnModificar = new javax.swing.JButton();
+        btnEjecutarOperacion = new javax.swing.JButton();
+        btnAgregarSolicitud = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblSolicitudes = new javax.swing.JTable();
+        jLabel2 = new javax.swing.JLabel();
+        btnIniciarProceso = new javax.swing.JButton();
+        btnQuitarSolicitud = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -57,9 +63,12 @@ public class FrmOperaciones extends javax.swing.JFrame {
         jLabel4.setText("Tipo de operación");
 
         rdioDeposito.setText("Depósito");
+        rdioDeposito.addActionListener(this::rdioDepositoActionPerformed);
 
+        btnsTipos.add(rdioRetiro);
         rdioRetiro.setText("Retiro");
 
+        btnsTipos.add(rdioTransferencia);
         rdioTransferencia.setText("Transferencia");
 
         jLabel5.setText("Cuenta de origen");
@@ -76,17 +85,49 @@ public class FrmOperaciones extends javax.swing.JFrame {
 
         txtMonto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
 
-        btnRegistrarCuenta.setBackground(new java.awt.Color(0, 51, 0));
-        btnRegistrarCuenta.setForeground(new java.awt.Color(255, 255, 255));
-        btnRegistrarCuenta.setText("Ejecutar operación");
-        btnRegistrarCuenta.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnRegistrarCuenta.addActionListener(this::btnRegistrarCuentaActionPerformed);
+        btnEjecutarOperacion.setBackground(new java.awt.Color(0, 51, 0));
+        btnEjecutarOperacion.setForeground(new java.awt.Color(255, 255, 255));
+        btnEjecutarOperacion.setText("Ejecutar operación");
+        btnEjecutarOperacion.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnEjecutarOperacion.addActionListener(this::btnEjecutarOperacionActionPerformed);
 
-        btnModificar.setBackground(new java.awt.Color(0, 0, 102));
-        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
-        btnModificar.setText("Agregar solicitud");
-        btnModificar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnModificar.addActionListener(this::btnModificarActionPerformed);
+        btnAgregarSolicitud.setBackground(new java.awt.Color(0, 0, 102));
+        btnAgregarSolicitud.setForeground(new java.awt.Color(255, 255, 255));
+        btnAgregarSolicitud.setText("Agregar solicitud");
+        btnAgregarSolicitud.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnAgregarSolicitud.addActionListener(this::btnAgregarSolicitudActionPerformed);
+
+        tblSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "ID", "Operación", "Monto", "Estado", "Hilo"
+            }
+        ));
+        jScrollPane1.setViewportView(tblSolicitudes);
+
+        jLabel2.setBackground(new java.awt.Color(23, 54, 93));
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Procesamiento de solicitudes ");
+        jLabel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
+        jLabel2.setOpaque(true);
+
+        btnIniciarProceso.setBackground(new java.awt.Color(0, 51, 0));
+        btnIniciarProceso.setForeground(new java.awt.Color(255, 255, 255));
+        btnIniciarProceso.setText("Iniciar Procesamiento");
+        btnIniciarProceso.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnIniciarProceso.addActionListener(this::btnIniciarProcesoActionPerformed);
+
+        btnQuitarSolicitud.setBackground(new java.awt.Color(153, 0, 0));
+        btnQuitarSolicitud.setForeground(new java.awt.Color(255, 255, 255));
+        btnQuitarSolicitud.setText("Quitar Solicitud");
+        btnQuitarSolicitud.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnQuitarSolicitud.addActionListener(this::btnQuitarSolicitudActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -94,26 +135,38 @@ public class FrmOperaciones extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 508, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel4)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(rdioDeposito)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(rdioRetiro)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(rdioTransferencia))
-                    .addComponent(jLabel5)
-                    .addComponent(cbxCuentaOrigen, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel6)
-                    .addComponent(cbxCuentaDestino, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel7)
-                    .addComponent(txtMonto)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnRegistrarCuenta)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnModificar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cbxCuentaOrigen, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cbxCuentaDestino, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtMonto)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(btnEjecutarOperacion)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnAgregarSolicitud, javax.swing.GroupLayout.DEFAULT_SIZE, 350, Short.MAX_VALUE))
+                            .addComponent(jScrollPane1)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel4)
+                                    .addComponent(jLabel5)
+                                    .addComponent(jLabel6)
+                                    .addComponent(jLabel7)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addComponent(rdioDeposito)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(rdioRetiro)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(rdioTransferencia))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnIniciarProceso)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(btnQuitarSolicitud)))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -140,9 +193,17 @@ public class FrmOperaciones extends javax.swing.JFrame {
                 .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnRegistrarCuenta)
-                    .addComponent(btnModificar))
-                .addContainerGap(22, Short.MAX_VALUE))
+                    .addComponent(btnEjecutarOperacion)
+                    .addComponent(btnAgregarSolicitud))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnIniciarProceso)
+                    .addComponent(btnQuitarSolicitud))
+                .addContainerGap(106, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -169,13 +230,25 @@ public class FrmOperaciones extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cbxCuentaDestinoActionPerformed
 
-    private void btnRegistrarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarCuentaActionPerformed
+    private void btnEjecutarOperacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEjecutarOperacionActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnRegistrarCuentaActionPerformed
+    }//GEN-LAST:event_btnEjecutarOperacionActionPerformed
 
-    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+    private void btnAgregarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarSolicitudActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnModificarActionPerformed
+    }//GEN-LAST:event_btnAgregarSolicitudActionPerformed
+
+    private void rdioDepositoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdioDepositoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rdioDepositoActionPerformed
+
+    private void btnIniciarProcesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarProcesoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnIniciarProcesoActionPerformed
+
+    private void btnQuitarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarSolicitudActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnQuitarSolicitudActionPerformed
 
     /**
      * @param args the command line arguments
@@ -203,19 +276,25 @@ public class FrmOperaciones extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnModificar;
-    private javax.swing.JButton btnRegistrarCuenta;
+    private javax.swing.JButton btnAgregarSolicitud;
+    private javax.swing.JButton btnEjecutarOperacion;
+    private javax.swing.JButton btnIniciarProceso;
+    private javax.swing.JButton btnQuitarSolicitud;
+    private javax.swing.ButtonGroup btnsTipos;
     private javax.swing.JComboBox<String> cbxCuentaDestino;
     private javax.swing.JComboBox<String> cbxCuentaOrigen;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JRadioButton rdioDeposito;
     private javax.swing.JRadioButton rdioRetiro;
     private javax.swing.JRadioButton rdioTransferencia;
+    private javax.swing.JTable tblSolicitudes;
     private javax.swing.JTextField txtMonto;
     // End of variables declaration//GEN-END:variables
 }
