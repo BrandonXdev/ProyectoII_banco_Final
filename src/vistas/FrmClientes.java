@@ -4,12 +4,41 @@
  */
 package vistas;
 
-/**
- *
- * @author brand
- */
+import controladores.ClienteControlador;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import Modelo.Cliente;
+
 public class FrmClientes extends javax.swing.JFrame {
-    
+
+    private final ClienteControlador controlador = new ClienteControlador();
+    private List<Cliente> clientesMostrados = new ArrayList<>();
+
+    private void cargarTabla() {
+        try {
+            clientesMostrados = controlador.consultar(txtBuscar.getText());
+            DefaultTableModel modelo = (DefaultTableModel) tblClientes.getModel();
+            modelo.setRowCount(0);
+            for (Cliente c : clientesMostrados) {
+                modelo.addRow(new Object[]{
+                    c.getIdentificacion(), c.getNombre(), c.getTelefono(), c.getCorreo()
+                });
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void limpiarCampos() {
+        txtIdentificacion.setText("");
+        txtNombreCompleto.setText("");
+        txtTelefono.setText("");
+        txtCorreo.setText("");
+        tblClientes.clearSelection();
+    }
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmClientes.class.getName());
 
     /**
@@ -17,6 +46,7 @@ public class FrmClientes extends javax.swing.JFrame {
      */
     public FrmClientes() {
         initComponents();
+        cargarTabla();
     }
 
     /**
@@ -33,7 +63,7 @@ public class FrmClientes extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         txtIdentificacion = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
+        txtNombreCompleto = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         txtTelefono = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
@@ -64,8 +94,8 @@ public class FrmClientes extends javax.swing.JFrame {
 
         jLabel5.setText("Nombre Completo");
 
-        txtNombre.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
-        txtNombre.addActionListener(this::txtNombreActionPerformed);
+        txtNombreCompleto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        txtNombreCompleto.addActionListener(this::txtNombreCompletoActionPerformed);
 
         jLabel6.setText("Teléfono");
 
@@ -102,6 +132,11 @@ public class FrmClientes extends javax.swing.JFrame {
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         txtBuscar.addActionListener(this::txtBuscarActionPerformed);
+        txtBuscar.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscarKeyReleased(evt);
+            }
+        });
 
         tblClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -114,6 +149,11 @@ public class FrmClientes extends javax.swing.JFrame {
                 "Identificación", "Nombre", "Teléfono", "Correo"
             }
         ));
+        tblClientes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblClientesMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblClientes);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -142,7 +182,7 @@ public class FrmClientes extends javax.swing.JFrame {
                             .addComponent(btnEliminar)
                             .addComponent(jLabel7)
                             .addComponent(jLabel5)
-                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtNombreCompleto, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jScrollPane1))
                 .addContainerGap(12, Short.MAX_VALUE))
@@ -158,7 +198,7 @@ public class FrmClientes extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtIdentificacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNombreCompleto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
@@ -198,9 +238,9 @@ public class FrmClientes extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtIdentificacionActionPerformed
 
-    private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
+    private void txtNombreCompletoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreCompletoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtNombreActionPerformed
+    }//GEN-LAST:event_txtNombreCompletoActionPerformed
 
     private void txtTelefonoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTelefonoActionPerformed
         // TODO add your handling code here:
@@ -211,24 +251,78 @@ public class FrmClientes extends javax.swing.JFrame {
     }//GEN-LAST:event_txtCorreoActionPerformed
 
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
-        // TODO add your handling code here:
+        try {
+            controlador.registrar(txtIdentificacion.getText(), txtNombreCompleto.getText(),
+                    txtTelefono.getText(), txtCorreo.getText());
+            JOptionPane.showMessageDialog(this, "Cliente registrado correctamente.");
+            limpiarCampos();
+            cargarTabla();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-        // TODO add your handling code here:
+        int fila = tblClientes.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione un cliente de la tabla.");
+            return;
+        }
+        try {
+            int id = clientesMostrados.get(fila).getIdCliente();
+            controlador.modificar(id, txtIdentificacion.getText(), txtNombreCompleto.getText(),
+                    txtTelefono.getText(), txtCorreo.getText());
+            JOptionPane.showMessageDialog(this, "Cliente modificado correctamente.");
+            limpiarCampos();
+            cargarTabla();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
-        // TODO add your handling code here:
+        limpiarCampos();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
-        // TODO add your handling code here:
+        int fila = tblClientes.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione un cliente de la tabla.");
+            return;
+        }
+        int opcion = JOptionPane.showConfirmDialog(this,
+                "¿Desea eliminar al cliente seleccionado?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        if (opcion != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            controlador.eliminar(clientesMostrados.get(fila).getIdCliente());
+            JOptionPane.showMessageDialog(this, "Cliente eliminado correctamente.");
+            limpiarCampos();
+            cargarTabla();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }   
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void txtBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarActionPerformed
-        // TODO add your handling code here:
+        int fila = tblClientes.getSelectedRow();
+        if (fila >= 0) {
+            Cliente c = clientesMostrados.get(fila);
+            txtIdentificacion.setText(c.getIdentificacion());
+            txtNombreCompleto.setText(c.getNombre());
+            txtTelefono.setText(c.getTelefono());
+            txtCorreo.setText(c.getCorreo());
+        }
     }//GEN-LAST:event_txtBuscarActionPerformed
+
+    private void txtBuscarKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarKeyReleased
+        cargarTabla();
+    }//GEN-LAST:event_txtBuscarKeyReleased
+
+    private void tblClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblClientesMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tblClientesMouseClicked
 
     /**
      * @param args the command line arguments
@@ -271,7 +365,7 @@ public class FrmClientes extends javax.swing.JFrame {
     private javax.swing.JTextField txtBuscar;
     private javax.swing.JTextField txtCorreo;
     private javax.swing.JTextField txtIdentificacion;
-    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtNombreCompleto;
     private javax.swing.JTextField txtTelefono;
     // End of variables declaration//GEN-END:variables
 }
