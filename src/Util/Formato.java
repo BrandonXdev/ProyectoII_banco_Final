@@ -33,6 +33,16 @@ public class Formato {
                 return "Aplicado";
             case "RECHAZADO":
                 return "Rechazado";
+            case "PENDIENTE":
+                return "Pendiente";
+            case "PROCESANDO":
+                return "Procesando";
+            case "APLICADA":
+                return "Aplicada";
+            case "RECHAZADA":
+                return "Rechazada";
+            case "ERROR":
+                return "Error";
             default:
                 return estado;
         }

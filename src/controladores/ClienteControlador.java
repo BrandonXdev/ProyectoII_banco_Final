@@ -4,6 +4,7 @@ import dao.ClienteDAO;
 import java.sql.SQLException;
 import java.util.List;
 import Modelo.Cliente;
+import util.Procesamiento;
 
 public class ClienteControlador {
 
@@ -19,6 +20,7 @@ public class ClienteControlador {
 
     public void registrar(String identificacion, String nombre,
             String telefono, String correo) throws Exception {
+        Procesamiento.verificarLibre();
         validar(identificacion, nombre, telefono, correo);
         Cliente c = crearCliente(0, identificacion, nombre, telefono, correo);
         try {
@@ -30,6 +32,7 @@ public class ClienteControlador {
 
     public void modificar(int idCliente, String identificacion, String nombre,
             String telefono, String correo) throws Exception {
+        Procesamiento.verificarLibre();
         validar(identificacion, nombre, telefono, correo);
         Cliente c = crearCliente(idCliente, identificacion, nombre, telefono, correo);
         try {
@@ -43,6 +46,7 @@ public class ClienteControlador {
     }
 
     public void eliminar(int idCliente) throws Exception {
+        Procesamiento.verificarLibre();
         try {
             if (dao.tieneCuentas(idCliente)) {
                 throw new Exception("No se puede eliminar: el cliente tiene cuentas asociadas.");

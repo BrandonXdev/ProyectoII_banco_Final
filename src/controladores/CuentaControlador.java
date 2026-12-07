@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.List;
 import Modelo.Cliente;
 import Modelo.Cuenta;
+import util.Procesamiento;
 
 public class CuentaControlador {
 
@@ -33,6 +34,7 @@ public class CuentaControlador {
     }
 
     public int crear(Cliente cliente) throws Exception {
+        Procesamiento.verificarLibre();
         if (cliente == null) {
             throw new Exception("Seleccione un cliente para crear la cuenta.");
         }
@@ -44,6 +46,7 @@ public class CuentaControlador {
     }
 
     public void cerrar(Cuenta cuenta) throws Exception {
+        Procesamiento.verificarLibre();
         if (cuenta == null) {
             throw new Exception("Seleccione una cuenta de la tabla.");
         }

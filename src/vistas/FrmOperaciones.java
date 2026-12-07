@@ -317,7 +317,7 @@ public class FrmOperaciones extends javax.swing.JFrame {
     }//GEN-LAST:event_cbxCuentaDestinoActionPerformed
 
     private void btnEjecutarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEjecutarActionPerformed
-            try {
+           try {
             BigDecimal monto = controlador.leerMonto(txtMonto.getText());
             ResultadosOperacion r = controlador.ejecutar(tipoSeleccionado(), cuentaOrigen(),
                     cuentaDestino(), monto, chkSimularError.isSelected());
