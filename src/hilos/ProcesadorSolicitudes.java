@@ -49,7 +49,7 @@ public class ProcesadorSolicitudes {
                     coordinarInicio();
                 }
                 primera = false;
-                ResultadoOperacion r = controlador.ejecutar(s.getTipo(), s.getOrigen(),
+                ResultadosOperacion r = controlador.ejecutar(s.getTipo(), s.getOrigen(),
                         s.getDestino(), s.getMonto(), false);
                 estadoFinal = r.isAplicada() ? "APLICADA" : "RECHAZADA";
                 resultado = r.getMensaje();

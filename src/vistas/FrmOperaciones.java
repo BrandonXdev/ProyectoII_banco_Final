@@ -10,12 +10,19 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import Modelo.Cuenta;
+import Util.Formato;
+import hilos.ProcesadorSolicitudes;
+import javax.swing.table.DefaultTableModel;
 import modelo.ResultadosOperacion;
+import modelo.Solicitud;
 
 public class FrmOperaciones extends javax.swing.JFrame {
 
     private final OperacionControlador controlador = new OperacionControlador();
+    private final ProcesadorSolicitudes procesador = new ProcesadorSolicitudes();
     private List<Cuenta> cuentas = new ArrayList<>();
+    private final List<Solicitud> solicitudes = new ArrayList<>();
+    private int siguienteId = 1;
 
     private void mostrarError(Exception ex) {
         JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -73,6 +80,47 @@ public class FrmOperaciones extends javax.swing.JFrame {
         }
     }
 
+    private String numeroDe(Cuenta c) {
+        return c == null ? "—" : c.getNumeroCuenta();
+    }
+
+    private void refrescarSolicitudes() {
+        DefaultTableModel modelo = (DefaultTableModel) tblSolicitudes.getModel();
+        modelo.setRowCount(0);
+        for (Solicitud s : solicitudes) {
+            modelo.addRow(new Object[]{
+                s.getId(),
+                Formato.tipo(s.getTipo()),
+                numeroDe(s.getOrigen()),
+                numeroDe(s.getDestino()),
+                Formato.colones(s.getMonto()),
+                Formato.estado(s.getEstado()),
+                s.getHilo(),
+                s.getResultado()
+            });
+        }
+    }
+
+    private void habilitarControles(boolean habilitar) {
+        rdioDeposito.setEnabled(habilitar);
+        rdioRetiro.setEnabled(habilitar);
+        rdioTransferencia.setEnabled(habilitar);
+        cbxCuentaOrigen.setEnabled(habilitar);
+        cbxCuentaDestino.setEnabled(habilitar);
+        txtMonto.setEnabled(habilitar);
+        chkSimularError.setEnabled(habilitar);
+        btnEjecutar.setEnabled(habilitar);
+        btnAgregarSolicitud.setEnabled(habilitar);
+        btnQuitar.setEnabled(habilitar);
+        btnIniciar.setEnabled(habilitar);
+    }
+
+    private void terminarProcesamiento() {
+        habilitarControles(true);
+        ajustarCampos();
+        JOptionPane.showMessageDialog(this, "Procesamiento finalizado.");
+    }
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmOperaciones.class.getName());
 
     /**
@@ -111,8 +159,8 @@ public class FrmOperaciones extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblSolicitudes = new javax.swing.JTable();
         jLabel2 = new javax.swing.JLabel();
-        btnIniciarProceso = new javax.swing.JButton();
-        btnQuitarSolicitud = new javax.swing.JButton();
+        btnIniciar = new javax.swing.JButton();
+        btnQuitar = new javax.swing.JButton();
         chkSimularError = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -185,17 +233,17 @@ public class FrmOperaciones extends javax.swing.JFrame {
         jLabel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         jLabel2.setOpaque(true);
 
-        btnIniciarProceso.setBackground(new java.awt.Color(0, 51, 0));
-        btnIniciarProceso.setForeground(new java.awt.Color(255, 255, 255));
-        btnIniciarProceso.setText("Iniciar Procesamiento");
-        btnIniciarProceso.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnIniciarProceso.addActionListener(this::btnIniciarProcesoActionPerformed);
+        btnIniciar.setBackground(new java.awt.Color(0, 51, 0));
+        btnIniciar.setForeground(new java.awt.Color(255, 255, 255));
+        btnIniciar.setText("Iniciar Procesamiento");
+        btnIniciar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnIniciar.addActionListener(this::btnIniciarActionPerformed);
 
-        btnQuitarSolicitud.setBackground(new java.awt.Color(153, 0, 0));
-        btnQuitarSolicitud.setForeground(new java.awt.Color(255, 255, 255));
-        btnQuitarSolicitud.setText("Quitar Solicitud");
-        btnQuitarSolicitud.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btnQuitarSolicitud.addActionListener(this::btnQuitarSolicitudActionPerformed);
+        btnQuitar.setBackground(new java.awt.Color(153, 0, 0));
+        btnQuitar.setForeground(new java.awt.Color(255, 255, 255));
+        btnQuitar.setText("Quitar Solicitud");
+        btnQuitar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btnQuitar.addActionListener(this::btnQuitarActionPerformed);
 
         chkSimularError.setForeground(new java.awt.Color(0, 0, 0));
         chkSimularError.setText("Simular Error en transferencia ");
@@ -236,9 +284,9 @@ public class FrmOperaciones extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnIniciarProceso)
+                                .addComponent(btnIniciar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnQuitarSolicitud))
+                                .addComponent(btnQuitar))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(btnEjecutar)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -283,8 +331,8 @@ public class FrmOperaciones extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnIniciarProceso)
-                    .addComponent(btnQuitarSolicitud))
+                    .addComponent(btnIniciar)
+                    .addComponent(btnQuitar))
                 .addContainerGap())
         );
 
@@ -336,20 +384,56 @@ public class FrmOperaciones extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEjecutarActionPerformed
 
     private void btnAgregarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarSolicitudActionPerformed
-        // TODO add your handling code here:
+            try {
+            String tipo = tipoSeleccionado();
+            BigDecimal monto = controlador.leerMonto(txtMonto.getText());
+            Cuenta origen = tipo.equals("DEPOSITO") ? null : cuentaOrigen();
+            Cuenta destino = tipo.equals("RETIRO") ? null : cuentaDestino();
+            controlador.validar(tipo, origen, destino, monto);
+            solicitudes.add(new Solicitud(siguienteId++, tipo, origen, destino, monto));
+            refrescarSolicitudes();
+            txtMonto.setText("");
+        } catch (Exception ex) {
+            mostrarError(ex);
+        }
     }//GEN-LAST:event_btnAgregarSolicitudActionPerformed
 
     private void rdioDepositoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdioDepositoActionPerformed
         ajustarCampos();
     }//GEN-LAST:event_rdioDepositoActionPerformed
 
-    private void btnIniciarProcesoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarProcesoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnIniciarProcesoActionPerformed
+    private void btnIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarActionPerformed
+        List<Solicitud> pendientes = new ArrayList<>();
+        for (Solicitud s : solicitudes) {
+            if ("PENDIENTE".equals(s.getEstado())) {
+                pendientes.add(s);
+            }
+        }
+        if (pendientes.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "No hay solicitudes pendientes para procesar.");
+            return;
+        }
+        try {
+            procesador.iniciar(pendientes, () -> refrescarSolicitudes(), () -> terminarProcesamiento());
+            habilitarControles(false);
+        } catch (Exception ex) {
+            mostrarError(ex);
+        }
+    }//GEN-LAST:event_btnIniciarActionPerformed
 
-    private void btnQuitarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarSolicitudActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnQuitarSolicitudActionPerformed
+    private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
+        int fila = tblSolicitudes.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione una solicitud de la tabla.");
+            return;
+        }
+        if (!"PENDIENTE".equals(solicitudes.get(fila).getEstado())) {
+            JOptionPane.showMessageDialog(this, "Solo se pueden quitar solicitudes pendientes.");
+            return;
+        }
+        solicitudes.remove(fila);
+        refrescarSolicitudes();
+    }//GEN-LAST:event_btnQuitarActionPerformed
 
     private void rdioRetiroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdioRetiroActionPerformed
         ajustarCampos();
@@ -387,8 +471,8 @@ public class FrmOperaciones extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregarSolicitud;
     private javax.swing.JButton btnEjecutar;
-    private javax.swing.JButton btnIniciarProceso;
-    private javax.swing.JButton btnQuitarSolicitud;
+    private javax.swing.JButton btnIniciar;
+    private javax.swing.JButton btnQuitar;
     private javax.swing.ButtonGroup btnsTipos;
     private javax.swing.JComboBox<String> cbxCuentaDestino;
     private javax.swing.JComboBox<String> cbxCuentaOrigen;
