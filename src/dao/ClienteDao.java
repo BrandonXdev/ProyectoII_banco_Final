@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import Modelo.Cliente;
 
-public class ClienteDao {
+public class ClienteDAO {
 
     public int registrar(Cliente c) throws SQLException {
         String sql = "INSERT INTO clientes (identificacion, nombre, telefono, correo) "

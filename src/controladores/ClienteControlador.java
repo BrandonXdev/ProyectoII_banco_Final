@@ -1,13 +1,13 @@
 package controladores;
 
-import dao.ClienteDao;
+import dao.ClienteDAO;
 import java.sql.SQLException;
 import java.util.List;
 import Modelo.Cliente;
 
 public class ClienteControlador {
 
-    private final ClienteDao dao = new ClienteDao();
+    private final ClienteDAO dao = new ClienteDAO();
 
     public List<Cliente> consultar(String texto) throws Exception {
         try {
