@@ -78,4 +78,25 @@ public class ClienteDao {
             return ps.executeUpdate();
         }
     }
+        public List<Cliente> buscarPorIdentificacion(String texto) throws SQLException {
+        List<Cliente> lista = new ArrayList<>();
+        String sql = "SELECT id_cliente, identificacion, nombre, telefono, correo "
+                + "FROM clientes WHERE identificacion LIKE ? "
+                + "ORDER BY identificacion LIMIT 20";
+        try (Connection con = Conexion.obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, texto + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Cliente c = new Cliente();
+                    c.setIdCliente(rs.getInt("id_cliente"));
+                    c.setIdentificacion(rs.getString("identificacion"));
+                    c.setNombre(rs.getString("nombre"));
+                    c.setTelefono(rs.getString("telefono"));
+                    c.setCorreo(rs.getString("correo"));
+                    lista.add(c);
+                }
+            }
+        }
+        return lista;
+    }
 }   
