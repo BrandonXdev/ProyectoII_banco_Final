@@ -4,12 +4,74 @@
  */
 package vistas;
 
-/**
- *
- * @author 09092026
- */
+import controladores.CuentaControlador;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import Modelo.Cliente;
+import Modelo.Cuenta;
+import Util.Formato;
+
 public class FrmCuentas extends javax.swing.JFrame {
-    
+
+    private final CuentaControlador controlador = new CuentaControlador();
+    private List<Cliente> clientesEncontrados = new ArrayList<>();
+    private List<Cuenta> cuentasMostradas = new ArrayList<>();
+    private boolean cargandoCombo = false;
+
+    private void mostrarError(Exception ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private Cliente clienteSeleccionado() {
+        int i = cbxClientes.getSelectedIndex();
+        if (i <= 0) {
+            return null;
+        }
+        return clientesEncontrados.get(i - 1);
+    }
+
+    private void cargarCombo() {
+        cargandoCombo = true;
+        try {
+            String texto = txtBuscarIdentificacion.getText();
+            clientesEncontrados = controlador.buscarClientes(texto);
+            cbxClientes.removeAllItems();
+            cbxClientes.addItem("Todos los clientes");
+            for (Cliente c : clientesEncontrados) {
+                cbxClientes.addItem(c.getNombre() + " — " + c.getIdentificacion());
+            }
+            if (!texto.trim().isEmpty() && !clientesEncontrados.isEmpty()) {
+                cbxClientes.setSelectedIndex(1);
+            }
+        } catch (Exception ex) {
+            mostrarError(ex);
+        } finally {
+            cargandoCombo = false;
+        }
+        cargarTabla();
+    }
+
+    private void cargarTabla() {
+        try {
+            cuentasMostradas = controlador.consultar(clienteSeleccionado());
+            DefaultTableModel modelo = (DefaultTableModel) tblCuentas.getModel();
+            modelo.setRowCount(0);
+            for (Cuenta c : cuentasMostradas) {
+                modelo.addRow(new Object[]{
+                    c.getNumeroCuenta(),
+                    c.getNombreCliente(),
+                    Formato.colones(c.getSaldo()),
+                    c.getEstado(),
+                    Formato.fecha(c.getFechaApertura())
+                });
+            }
+        } catch (Exception ex) {
+            mostrarError(ex);
+        }
+    }
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCuentas.class.getName());
 
     /**
@@ -17,6 +79,7 @@ public class FrmCuentas extends javax.swing.JFrame {
      */
     public FrmCuentas() {
         initComponents();
+        cargarCombo();
     }
 
     /**
@@ -31,7 +94,7 @@ public class FrmCuentas extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        txtCliente = new javax.swing.JTextField();
+        txtBuscarIdentificacion = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         cbxClientes = new javax.swing.JComboBox<>();
         btnCrearCuenta = new javax.swing.JButton();
@@ -51,7 +114,12 @@ public class FrmCuentas extends javax.swing.JFrame {
 
         jLabel4.setText("Buscar clientes por identificación");
 
-        txtCliente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        txtBuscarIdentificacion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        txtBuscarIdentificacion.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscarIdentificacionKeyReleased(evt);
+            }
+        });
 
         jLabel5.setText("Clientes");
 
@@ -73,15 +141,23 @@ public class FrmCuentas extends javax.swing.JFrame {
 
         tblCuentas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Cuenta", "Propietario", "Saldo", "Estado"
+                "Cuenta", "Propietario", "Saldo", "Estado", "Fecha de apertura"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tblCuentas);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -96,7 +172,7 @@ public class FrmCuentas extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtCliente)
+                            .addComponent(txtBuscarIdentificacion)
                             .addComponent(cbxClientes, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(btnCrearCuenta)
@@ -115,7 +191,7 @@ public class FrmCuentas extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtBuscarIdentificacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -145,12 +221,37 @@ public class FrmCuentas extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearCuentaActionPerformed
-        // TODO add your handling code here:
+        try {
+            int id = controlador.crear(clienteSeleccionado());
+            JOptionPane.showMessageDialog(this, "Cuenta creada correctamente. Identificador: " + id);
+            cargarTabla();
+        } catch (Exception ex) {
+            mostrarError(ex);
+        }
     }//GEN-LAST:event_btnCrearCuentaActionPerformed
 
     private void btnCerrarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarCuentaActionPerformed
-        // TODO add your handling code here:
+        int fila = tblCuentas.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione una cuenta de la tabla.");
+            return;
+        }
+        try {
+            controlador.cerrar(cuentasMostradas.get(fila));
+            JOptionPane.showMessageDialog(this, "Cuenta cerrada correctamente.");
+            cargarTabla();
+        } catch (Exception ex) {
+            mostrarError(ex);
+        }
     }//GEN-LAST:event_btnCerrarCuentaActionPerformed
+
+    private void txtBuscarIdentificacionKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarIdentificacionKeyReleased
+        if (!cargandoCombo) {
+            cargarTabla();
+            
+        }
+ 
+    }//GEN-LAST:event_txtBuscarIdentificacionKeyReleased
 
     /**
      * @param args the command line arguments
@@ -188,6 +289,6 @@ public class FrmCuentas extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTable tblCuentas;
-    private javax.swing.JTextField txtCliente;
+    private javax.swing.JTextField txtBuscarIdentificacion;
     // End of variables declaration//GEN-END:variables
 }
