@@ -42,7 +42,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         pnlHistorial = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
-        btnOperaciones1 = new javax.swing.JButton();
+        btnHistorial = new javax.swing.JButton();
         pnlCuentas = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -172,13 +172,13 @@ public class FrmPrincipal extends javax.swing.JFrame {
         jLabel10.setForeground(new java.awt.Color(153, 153, 153));
         jLabel10.setText("Consultar y filtrar movimientos ");
 
-        btnOperaciones1.setBackground(new java.awt.Color(255, 255, 255));
-        btnOperaciones1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnOperaciones1.setForeground(new java.awt.Color(0, 0, 0));
-        btnOperaciones1.setText("Historial");
-        btnOperaciones1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
-        btnOperaciones1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnOperaciones1.addActionListener(this::btnOperaciones1ActionPerformed);
+        btnHistorial.setBackground(new java.awt.Color(255, 255, 255));
+        btnHistorial.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnHistorial.setForeground(new java.awt.Color(0, 0, 0));
+        btnHistorial.setText("Historial");
+        btnHistorial.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        btnHistorial.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnHistorial.addActionListener(this::btnHistorialActionPerformed);
 
         javax.swing.GroupLayout pnlHistorialLayout = new javax.swing.GroupLayout(pnlHistorial);
         pnlHistorial.setLayout(pnlHistorialLayout);
@@ -194,7 +194,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 .addContainerGap())
             .addGroup(pnlHistorialLayout.createSequentialGroup()
                 .addGap(96, 96, 96)
-                .addComponent(btnOperaciones1)
+                .addComponent(btnHistorial)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlHistorialLayout.setVerticalGroup(
@@ -205,7 +205,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
-                .addComponent(btnOperaciones1)
+                .addComponent(btnHistorial)
                 .addContainerGap())
         );
 
@@ -317,20 +317,20 @@ public class FrmPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
-        // TODO add your handling code here:
+        new FrmClientes().setVisible(true);
     }//GEN-LAST:event_btnClientesActionPerformed
 
     private void btnCuentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCuentasActionPerformed
-        // TODO add your handling code here:
+        new FrmCuentas().setVisible(true);
     }//GEN-LAST:event_btnCuentasActionPerformed
 
     private void btnOperacionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOperacionesActionPerformed
-        // TODO add your handling code here:
+       new FrmOperaciones().setVisible(true);
     }//GEN-LAST:event_btnOperacionesActionPerformed
 
-    private void btnOperaciones1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOperaciones1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnOperaciones1ActionPerformed
+    private void btnHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistorialActionPerformed
+        new FrmHistorial().setVisible(true);
+    }//GEN-LAST:event_btnHistorialActionPerformed
 
     /**
      * @param args the command line arguments
@@ -360,8 +360,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnClientes;
     private javax.swing.JButton btnCuentas;
+    private javax.swing.JButton btnHistorial;
     private javax.swing.JButton btnOperaciones;
-    private javax.swing.JButton btnOperaciones1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;

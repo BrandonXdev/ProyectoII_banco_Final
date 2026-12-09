@@ -59,7 +59,12 @@ public class FrmHistorial extends javax.swing.JFrame {
         tblHistorial = new javax.swing.JTable();
         jLabel4 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
+        });
 
         jLabel1.setBackground(new java.awt.Color(23, 54, 93));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -143,6 +148,10 @@ public class FrmHistorial extends javax.swing.JFrame {
     private void txtNumCuentaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtNumCuentaKeyReleased
         cargarTabla();
     }//GEN-LAST:event_txtNumCuentaKeyReleased
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        cargarTabla();
+    }//GEN-LAST:event_formWindowActivated
 
     /**
      * @param args the command line arguments

@@ -79,6 +79,7 @@ public class FrmCuentas extends javax.swing.JFrame {
      */
     public FrmCuentas() {
         initComponents();
+        cbxClientes.addActionListener(this::cbxClientesActionPerformed);
         cargarCombo();
     }
 
@@ -103,7 +104,12 @@ public class FrmCuentas extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblCuentas = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
+        });
 
         jLabel1.setBackground(new java.awt.Color(23, 54, 93));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -115,6 +121,7 @@ public class FrmCuentas extends javax.swing.JFrame {
         jLabel4.setText("Buscar clientes por identificación");
 
         txtBuscarIdentificacion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        txtBuscarIdentificacion.addActionListener(this::txtBuscarIdentificacionActionPerformed);
         txtBuscarIdentificacion.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBuscarIdentificacionKeyReleased(evt);
@@ -124,6 +131,7 @@ public class FrmCuentas extends javax.swing.JFrame {
         jLabel5.setText("Clientes");
 
         cbxClientes.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        cbxClientes.addActionListener(this::cbxClientesActionPerformed);
 
         btnCrearCuenta.setBackground(new java.awt.Color(0, 51, 0));
         btnCrearCuenta.setForeground(new java.awt.Color(255, 255, 255));
@@ -248,10 +256,23 @@ public class FrmCuentas extends javax.swing.JFrame {
     private void txtBuscarIdentificacionKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarIdentificacionKeyReleased
         if (!cargandoCombo) {
             cargarTabla();
+            cargarCombo();
             
         }
  
     }//GEN-LAST:event_txtBuscarIdentificacionKeyReleased
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        cargarTabla();
+    }//GEN-LAST:event_formWindowActivated
+
+    private void txtBuscarIdentificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBuscarIdentificacionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBuscarIdentificacionActionPerformed
+
+    private void cbxClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxClientesActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cbxClientesActionPerformed
 
     /**
      * @param args the command line arguments

@@ -23,6 +23,9 @@ public class OperacionControlador {
     }
 
     public BigDecimal leerMonto(String texto) throws Exception {
+        if (texto == null) {
+            throw new Exception("Ingrese el monto.");
+        }
         String limpio = texto.trim().replace("₡", "").replace(" ", "").replace(",", ".");
         if (limpio.isEmpty()) {
             throw new Exception("Ingrese el monto.");
@@ -36,6 +39,12 @@ public class OperacionControlador {
 
     public void validar(String tipo, Cuenta origen, Cuenta destino, BigDecimal monto)
             throws Exception {
+        if (tipo == null || tipo.isBlank()) {
+            throw new Exception("Seleccione un tipo de operación.");
+        }
+        if (monto == null) {
+            throw new Exception("Ingrese el monto.");
+        }
         if (monto.signum() <= 0) {
             throw new Exception("El monto debe ser mayor que cero.");
         }
@@ -45,13 +54,13 @@ public class OperacionControlador {
         if (monto.compareTo(OperacionDAO.SALDO_MAXIMO) > 0) {
             throw new Exception("El monto supera la capacidad permitida.");
         }
-        if (!tipo.equals("DEPOSITO") && origen == null) {
+        if (!"DEPOSITO".equals(tipo) && origen == null) {
             throw new Exception("Seleccione la cuenta de origen.");
         }
-        if (!tipo.equals("RETIRO") && destino == null) {
+        if (!"RETIRO".equals(tipo) && destino == null) {
             throw new Exception("Seleccione la cuenta de destino.");
         }
-        if (tipo.equals("TRANSFERENCIA") && origen.getIdCuenta() == destino.getIdCuenta()) {
+        if ("TRANSFERENCIA".equals(tipo) && origen.getIdCuenta() == destino.getIdCuenta()) {
             throw new Exception("La cuenta de origen y la de destino deben ser diferentes.");
         }
     }
